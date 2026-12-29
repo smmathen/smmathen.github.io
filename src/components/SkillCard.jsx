@@ -29,7 +29,15 @@ const SkillCard = ({
 
       <div className="flex items-center gap-3 mb-3">
         <div className="h-9 w-9 border border-broadcast-white/20 flex items-center justify-center flex-shrink-0 p-1">
-          <img className="h-full w-full object-contain" src={imgSrc} alt={altText} />
+          <img
+            className="h-full w-full object-contain"
+            src={imgSrc}
+            alt={altText}
+            width={26}
+            height={26}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div className="text-left min-w-0">
           <p className="text-lg font-bold uppercase tracking-tight text-broadcast-white truncate leading-tight">

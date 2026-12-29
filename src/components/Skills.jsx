@@ -3,7 +3,7 @@ import Python from "../assets/python.png";
 import CPP from "../assets/cpp.png";
 import Java from "../assets/java.png";
 import AWS from "../assets/aws.png";
-import ReactImg from "../assets/react.webp";
+import ReactImg from "../assets/react.png";
 import Dotnet from "../assets/dotnet.jpg";
 import SkillCard from "./SkillCard";
 import SectionHeader from "./SectionHeader";

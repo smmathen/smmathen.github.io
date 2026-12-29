@@ -147,7 +147,7 @@ export default function TennisPongGame({ mode, isOpen }) {
           const ai = g.ai;
           const bias = 10 * Math.sin(ts / 900);
           const desired = clamp(ball.y + bias, halfH + 14, VIRTUAL_H - halfH - 14);
-          ai.targetY = ai.targetY + (desired - ai.targetY) * ai.reaction;
+          ai.targetY = ai.targetY + (desired - ai.targetY) * (1 - Math.pow(1 - ai.reaction, dt * 60));
           const dy = ai.targetY - g.right.y;
           const maxStep = ai.maxSpeed * dt;
           g.right.y = g.right.y + clamp(dy, -maxStep, maxStep);
@@ -214,9 +214,13 @@ export default function TennisPongGame({ mode, isOpen }) {
       }
 
       // draw
-      canvas.width = size.w * window.devicePixelRatio;
-      canvas.height = size.h * window.devicePixelRatio;
-      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+      const dpr = window.devicePixelRatio || 1;
+      const pixelW = Math.round(size.w * dpr);
+      const pixelH = Math.round(size.h * dpr);
+      // Setting either dimension reallocates the canvas, so only do it on change.
+      if (canvas.width !== pixelW) canvas.width = pixelW;
+      if (canvas.height !== pixelH) canvas.height = pixelH;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       // background
       ctx.clearRect(0, 0, size.w, size.h);
