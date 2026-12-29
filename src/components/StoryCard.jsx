@@ -1,23 +1,24 @@
 import React from "react";
-import { Icon } from "@iconify/react";
+import { ChartTimelineIcon, PlayCircleIcon, StarShootingIcon } from "./icons";
 
 const tagStyles = {
   FEATURED: {
     border: "border-l-broadcast-amber",
-    icon: "mdi:star-shooting",
+    Icon: StarShootingIcon,
   },
   ANALYSIS: {
     border: "border-l-broadcast-crimson",
-    icon: "mdi:chart-timeline-variant",
+    Icon: ChartTimelineIcon,
   },
   VIDEO: {
     border: "border-l-broadcast-slate",
-    icon: "mdi:play-circle-outline",
+    Icon: PlayCircleIcon,
   },
 };
 
 const StoryCard = ({ tag, title, excerpt, featured = false }) => {
   const styles = tagStyles[tag] || tagStyles.ANALYSIS;
+  const { Icon } = styles;
 
   return (
     <article
@@ -26,10 +27,8 @@ const StoryCard = ({ tag, title, excerpt, featured = false }) => {
       <div className="flex items-start justify-between gap-3 mb-3">
         {tag && <span className="swiss-tag">{tag}</span>}
         <Icon
-          icon={styles.icon}
           color="#9A9188"
-          width={featured ? "22" : "18"}
-          height={featured ? "22" : "18"}
+          size={featured ? 22 : 18}
           className="flex-shrink-0"
         />
       </div>

@@ -8,6 +8,8 @@ import Sneak from "./components/Sneak";
 import TennisPongModal from "./components/TennisPongModal";
 import LiveTicker from "./components/LiveTicker";
 
+const SNEAK_MS = 1500;
+
 function shouldShowSneak() {
   try {
     return sessionStorage.getItem("hasSeenSneak") !== "true";
@@ -24,29 +26,48 @@ function App() {
     document.title = "Shawn Mathen";
     if (!showSneak) return undefined;
 
-    const timeoutId = window.setTimeout(() => {
-      sessionStorage.setItem("hasSeenSneak", "true");
+    const dismiss = () => {
+      try {
+        sessionStorage.setItem("hasSeenSneak", "true");
+      } catch {
+        // Storage can be unavailable; the intro just shows again next time.
+      }
       setShowSneak(false);
-    }, 3000);
+    };
+    const timeoutId = window.setTimeout(dismiss, SNEAK_MS);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("click", dismiss);
+    window.addEventListener("keydown", dismiss);
 
-    return () => window.clearTimeout(timeoutId);
+    return () => {
+      window.clearTimeout(timeoutId);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("click", dismiss);
+      window.removeEventListener("keydown", dismiss);
+    };
   }, [showSneak]);
 
-  return showSneak ? (
-    <Sneak />
-  ) : (
-    <div className="text-broadcast-slate min-h-screen">
-      <LiveTicker />
-      <Navbar />
-      <Home onOpenTennis={() => setIsTennisOpen(true)} />
-      <About />
-      <Skills />
-      <Work />
-      <TennisPongModal
-        isOpen={isTennisOpen}
-        onClose={() => setIsTennisOpen(false)}
-      />
-    </div>
+  // The site mounts underneath the intro so it is ready when the intro ends.
+  return (
+    <>
+      {showSneak && <Sneak />}
+      <div
+        className="text-broadcast-slate min-h-screen"
+        inert={showSneak ? "" : undefined}
+      >
+        <LiveTicker />
+        <Navbar />
+        <Home onOpenTennis={() => setIsTennisOpen(true)} />
+        <About />
+        <Skills />
+        <Work />
+        <TennisPongModal
+          isOpen={isTennisOpen}
+          onClose={() => setIsTennisOpen(false)}
+        />
+      </div>
+    </>
   );
 }
 
