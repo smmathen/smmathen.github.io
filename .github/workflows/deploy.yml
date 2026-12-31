@@ -1,0 +1,59 @@
+name: Deploy
+
+# Pull requests into main get a test build. Merging to main publishes the site.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # push to gh-pages
+  pages: write # request the Pages build
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      # Keep this in step with the Bun version that writes bun.lockb.
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.0.6
+
+      - run: bun install --frozen-lockfile
+
+      - name: Test build
+        if: github.ref != 'refs/heads/main'
+        run: bun run build
+
+      - name: Build and publish to gh-pages
+        if: github.ref == 'refs/heads/main'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          bun run deploy
+
+      # Pushes made with the workflow token may not start a Pages build by themselves.
+      - name: Request Pages build
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
