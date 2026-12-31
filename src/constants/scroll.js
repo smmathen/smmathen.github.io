@@ -2,7 +2,7 @@
 export const SCROLL_OFFSET = -92;
 
 export const getScrollProps = (reducedMotion) => ({
-  smooth: !reducedMotion,
-  duration: reducedMotion ? 0 : 500,
+  smooth: reducedMotion ? false : "easeInOutCubic",
+  duration: reducedMotion ? 0 : 900,
   offset: SCROLL_OFFSET,
 });

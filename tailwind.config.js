@@ -5,13 +5,13 @@ module.exports = {
     extend: {
       colors: {
         broadcast: {
-          bg: "#1F1C19",
-          card: "#26221E",
-          crimson: "#C46A4A",
-          white: "#F0EBE3",
-          slate: "#9A9188",
-          body: "#C4BBB0",
-          amber: "#B8956A",
+          bg: "#CBBFB0",
+          card: "#DACFC2",
+          crimson: "#74351C",
+          ink: "#30251D",
+          slate: "#51433A",
+          body: "#43372E",
+          amber: "#65471F",
         },
       },
       fontFamily: {
@@ -20,8 +20,8 @@ module.exports = {
         mono: ['"Geist Serif"', '"Times New Roman"', "Times", "serif"],
       },
       animation: {
-        "pulse-live": "pulse-live 2s ease-in-out infinite",
-        ticker: "ticker-scroll 40s linear infinite",
+        "pulse-live": "pulse-live 4s ease-in-out infinite",
+        ticker: "ticker-scroll 90s linear infinite",
       },
       keyframes: {
         "pulse-live": {

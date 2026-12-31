@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import Skills from "./components/Skills";
 import Work from "./components/Work";
 import Sneak from "./components/Sneak";
+import TennisBallCursor from "./components/TennisBallCursor";
 import TennisPongModal from "./components/TennisPongModal";
 import LiveTicker from "./components/LiveTicker";
 
@@ -52,6 +53,7 @@ function App() {
   return (
     <>
       {showSneak && <Sneak />}
+      <TennisBallCursor />
       <div
         className="text-broadcast-slate min-h-screen"
         inert={showSneak ? "" : undefined}

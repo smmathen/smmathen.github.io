@@ -15,22 +15,22 @@ const Home = ({ onOpenTennis }) => {
     <div name="home" className="w-full min-h-screen relative pt-9 flex flex-col">
       <div className="flex-1 flex items-center max-w-[1100px] w-full mx-auto px-6 md:px-8 pt-[4.25rem] pb-6">
         <div className="card-broadcast relative w-full p-6 md:p-8">
-          <div className="flex justify-between items-center mb-5">
+          <div className="flex flex-wrap justify-between items-center gap-x-4 gap-y-1 mb-5">
             <LiveBadge />
             <span className="swiss-label tabular-nums">
               Career / Season {currentYear}
             </span>
           </div>
 
-          <div className="grid md:grid-cols-12 gap-5 md:gap-8 mb-5 items-end">
-            <div className="md:col-span-7">
+          <div className="grid lg:grid-cols-12 gap-5 lg:gap-8 mb-5 items-end">
+            <div className="lg:col-span-7">
               <p className="swiss-label mb-1.5">Developer</p>
-              <h1 className="text-[length:clamp(1.75rem,calc(20vw-36px),2.25rem)] sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-broadcast-white leading-none whitespace-nowrap">
+              <h1 className="text-[length:clamp(1rem,calc(12.5vw-14px),2.25rem)] sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-broadcast-ink leading-none whitespace-nowrap">
                 Shawn Mathen
               </h1>
             </div>
 
-            <div className="md:col-span-5 md:border-l border-broadcast-white/20 md:pl-6">
+            <div className="lg:col-span-5 lg:border-l border-broadcast-ink/20 lg:pl-6">
               <p className="swiss-label mb-1.5">Position</p>
               <h2 className="text-xl sm:text-2xl md:text-3xl font-bold uppercase tracking-tight text-broadcast-crimson leading-tight min-h-[2rem]">
                 {reducedMotion ? (
@@ -51,7 +51,7 @@ const Home = ({ onOpenTennis }) => {
                         "Aggie",
                         3000,
                       ]}
-                      speed={30}
+                      speed={20}
                       repeat={Infinity}
                     />
                   </span>
@@ -60,16 +60,16 @@ const Home = ({ onOpenTennis }) => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-6 mb-5 py-4 border-y border-broadcast-white/20">
+          <div className="grid grid-cols-2 gap-6 mb-5 py-4 border-y border-broadcast-ink/20">
             <div>
               <p className="swiss-label mb-1">School</p>
-              <p className="text-lg md:text-xl font-bold uppercase tracking-tight text-broadcast-white tabular-nums">
+              <p className="text-lg md:text-xl font-bold uppercase tracking-tight text-broadcast-ink tabular-nums">
                 Texas A&M &apos;24
               </p>
             </div>
             <div>
               <p className="swiss-label mb-1">Team</p>
-              <p className="text-lg md:text-xl font-bold uppercase tracking-tight text-broadcast-white">
+              <p className="text-lg md:text-xl font-bold uppercase tracking-tight text-broadcast-ink">
                 JPMC
               </p>
             </div>
@@ -90,25 +90,25 @@ const Home = ({ onOpenTennis }) => {
               target="_blank"
               rel="noreferrer"
             >
-              <LinkedInIcon color="#9A9188" size={28} />
+              <LinkedInIcon color="#51433A" size={28} />
             </a>
             <a href="https://github.com/smmathen" aria-label="GitHub" target="_blank" rel="noreferrer">
-              <GitHubIcon color="#F0EBE3" size={28} />
+              <GitHubIcon color="#30251D" size={28} />
             </a>
             <a
-              href="https://drive.google.com/file/d/1PZ988tkTecSZ4yGP2pxlq88nSY54zKe_/view?usp=sharing"
+              href="https://drive.google.com/file/d/1dp41kQIvg0yMUOGomF22Wo_00YnLs9iu/view?usp=sharing"
               aria-label="Resume"
               target="_blank"
               rel="noreferrer noopener"
             >
-              <DocumentIcon color="#F0EBE3" size={28} />
+              <DocumentIcon color="#30251D" size={28} />
             </a>
           </div>
 
           <Link to="work" {...getScrollProps(reducedMotion)}>
             <button className="swiss-btn group">
               View Work
-              <span className="group-hover:translate-x-1 duration-150">
+              <span className="group-hover:translate-x-1 transition-transform duration-300">
                 <HiArrowNarrowRight className="ml-3" />
               </span>
             </button>
@@ -121,9 +121,9 @@ const Home = ({ onOpenTennis }) => {
         onClick={onOpenTennis}
         aria-label="Open Tennis Pong"
         title="Tennis Pong"
-        className="absolute bottom-5 right-5 w-9 h-9 border border-broadcast-white/20 flex items-center justify-center opacity-50 hover:opacity-100 hover:border-broadcast-amber transition-all"
+        className="absolute bottom-5 right-5 w-9 h-9 border border-broadcast-ink/20 flex items-center justify-center opacity-50 hover:opacity-100 hover:border-broadcast-amber transition-all"
       >
-        <TennisBallIcon color="#B8956A" size={16} />
+        <TennisBallIcon color="#65471F" size={16} />
       </button>
     </div>
   );

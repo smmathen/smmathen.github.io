@@ -11,11 +11,11 @@ export default function TennisPongModal({ isOpen, onClose }) {
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} titleId={titleId}>
-      <div className="flex items-center justify-between px-5 py-4 border-b border-broadcast-white/20">
+      <div className="flex items-center justify-between px-5 py-4 border-b border-broadcast-ink/20">
         <div className="flex flex-col">
           <h2
             id={titleId}
-            className="text-lg font-bold uppercase tracking-tight text-broadcast-white"
+            className="text-lg font-bold uppercase tracking-tight text-broadcast-ink"
           >
             Tennis Pong
           </h2>
@@ -40,7 +40,7 @@ export default function TennisPongModal({ isOpen, onClose }) {
             onClick={() => setMode("single")}
             className={
               mode === "single"
-                ? "swiss-chip bg-broadcast-crimson text-broadcast-white"
+                ? "swiss-chip bg-broadcast-crimson text-broadcast-bg"
                 : "swiss-chip"
             }
           >
@@ -51,7 +51,7 @@ export default function TennisPongModal({ isOpen, onClose }) {
             onClick={() => setMode("two")}
             className={
               mode === "two"
-                ? "swiss-chip bg-broadcast-crimson text-broadcast-white"
+                ? "swiss-chip bg-broadcast-crimson text-broadcast-bg"
                 : "swiss-chip"
             }
           >
@@ -59,7 +59,7 @@ export default function TennisPongModal({ isOpen, onClose }) {
           </button>
         </div>
 
-        <div className="overflow-hidden border border-broadcast-white/20 bg-black">
+        <div className="overflow-hidden border border-broadcast-ink/20 bg-broadcast-card">
           <TennisPongGame isOpen={isOpen} mode={mode} />
         </div>
       </div>
