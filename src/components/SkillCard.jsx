@@ -28,7 +28,7 @@ const SkillCard = ({
       </div>
 
       <div className="flex items-center gap-3 mb-3">
-        <div className="h-9 w-9 bg-[#E9E1D6] flex items-center justify-center flex-shrink-0 p-1">
+        <div className="h-9 w-9 bg-broadcast-tile flex items-center justify-center flex-shrink-0 p-1">
           <img
             className="h-full w-full object-contain"
             src={imgSrc}

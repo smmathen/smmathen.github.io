@@ -5,8 +5,33 @@
 @layer base {
   :root {
     color-scheme: light;
+    --bg: 203 191 176; /* #CBBFB0 */
+    --card: 218 207 194; /* #DACFC2 */
+    --crimson: 116 53 28; /* #74351C */
+    --ink: 48 37 29; /* #30251D */
+    --slate: 81 67 58; /* #51433A */
+    --body: 67 55 46; /* #43372E */
+    --amber: 101 71 31; /* #65471F */
+    --tile: 233 225 214; /* #E9E1D6 */
+    --glow-top: rgba(226, 216, 203, 0.4);
+    --glow-bottom: rgba(168, 146, 124, 0.22);
     /* Keeps the page from shifting sideways when a modal locks scrolling. */
     scrollbar-gutter: stable;
+  }
+
+  /* The original near-black palette. */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: 31 28 25; /* #1F1C19 */
+    --card: 38 34 30; /* #26221E */
+    --crimson: 196 106 74; /* #C46A4A */
+    --ink: 240 235 227; /* #F0EBE3 */
+    --slate: 154 145 136; /* #9A9188 */
+    --body: 196 187 176; /* #C4BBB0 */
+    --amber: 184 149 106; /* #B8956A */
+    --tile: 207 198 186; /* #CFC6BA */
+    --glow-top: rgba(196, 106, 74, 0.08);
+    --glow-bottom: rgba(184, 149, 106, 0.07);
   }
 
   body {
@@ -29,8 +54,8 @@
     pointer-events: none;
     will-change: transform;
     background-image:
-      radial-gradient(ellipse 70% 45% at 0% 0%, rgba(226, 216, 203, 0.4), transparent 55%),
-      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(168, 146, 124, 0.22), transparent 50%);
+      radial-gradient(ellipse 70% 45% at 0% 0%, var(--glow-top), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, var(--glow-bottom), transparent 50%);
   }
 
   button,
@@ -130,6 +155,11 @@
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* The logo artwork is white; darken it on the light theme. */
+:root:not([data-theme="dark"]) .logo {
+  filter: brightness(0);
 }
 
 @media print {

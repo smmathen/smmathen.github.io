@@ -4,14 +4,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // Values live in src/index.css, one set per theme.
         broadcast: {
-          bg: "#CBBFB0",
-          card: "#DACFC2",
-          crimson: "#74351C",
-          ink: "#30251D",
-          slate: "#51433A",
-          body: "#43372E",
-          amber: "#65471F",
+          bg: "rgb(var(--bg) / <alpha-value>)",
+          card: "rgb(var(--card) / <alpha-value>)",
+          crimson: "rgb(var(--crimson) / <alpha-value>)",
+          ink: "rgb(var(--ink) / <alpha-value>)",
+          slate: "rgb(var(--slate) / <alpha-value>)",
+          body: "rgb(var(--body) / <alpha-value>)",
+          amber: "rgb(var(--amber) / <alpha-value>)",
+          tile: "rgb(var(--tile) / <alpha-value>)",
         },
       },
       fontFamily: {

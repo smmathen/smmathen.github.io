@@ -8,6 +8,10 @@ const DAMPING = 8.5; // a little under critical, so turns become arcs
 const TRAIL_MS = 750;
 const IDLE_MS = 1400;
 const FADE_PER_S = 1.8;
+const COLORS = {
+  light: { ball: "#B9C93C", seam: "#F6EDE0", edge: "rgba(84, 94, 28, 0.7)", trail: "104, 116, 40", trailAlpha: 0.65 },
+  dark: { ball: "#C8D374", seam: "#F6EDE0", edge: "rgba(31, 28, 25, 0.4)", trail: "214, 222, 146", trailAlpha: 0.4 },
+};
 
 /** A faint tennis ball that drifts after the mouse, drawn behind the page text. */
 const TennisBallCursor = () => {
@@ -43,13 +47,14 @@ const TennisBallCursor = () => {
       dirty = null;
       if (ball.alpha <= 0) return;
 
+      const colors = COLORS[document.documentElement.dataset.theme] || COLORS.light;
       let [minX, minY, maxX, maxY] = [ball.x, ball.y, ball.x, ball.y];
       ctx.lineCap = "butt"; // round caps overlap and make the faint line look dotted
       for (let i = 1; i < trail.length; i += 1) {
         const a = trail[i - 1];
         const b = trail[i];
         const life = Math.max(0, 1 - (ts - b.t) / TRAIL_MS);
-        ctx.strokeStyle = `rgba(104, 116, 40, ${0.65 * life * ball.alpha})`;
+        ctx.strokeStyle = `rgba(${colors.trail}, ${colors.trailAlpha * life * ball.alpha})`;
         ctx.lineWidth = 0.5 + 3 * life;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
@@ -67,10 +72,10 @@ const TennisBallCursor = () => {
       ctx.rotate(ball.spin);
       ctx.beginPath();
       ctx.arc(0, 0, RADIUS, 0, Math.PI * 2);
-      ctx.fillStyle = "#B9C93C";
+      ctx.fillStyle = colors.ball;
       ctx.fill();
       ctx.clip();
-      ctx.strokeStyle = "#F6EDE0";
+      ctx.strokeStyle = colors.seam;
       ctx.lineWidth = 1.3;
       [-1, 1].forEach((side) => {
         ctx.beginPath();
@@ -79,7 +84,7 @@ const TennisBallCursor = () => {
       });
       ctx.beginPath();
       ctx.arc(0, 0, RADIUS - 0.5, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(84, 94, 28, 0.7)";
+      ctx.strokeStyle = colors.edge;
       ctx.lineWidth = 1;
       ctx.stroke();
       ctx.restore();
