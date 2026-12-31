@@ -1,9 +1,11 @@
 import React from "react";
-import { HiArrowNarrowRight } from "react-icons/hi";
+import { BiTennisBall } from "react-icons/bi";
+import { FaGithub } from "react-icons/fa";
+import { HiArrowNarrowRight, HiOutlineDocumentText } from "react-icons/hi";
+import { IoLogoLinkedin } from "react-icons/io5";
 import { Link } from "react-scroll";
 import { TypeAnimation } from "react-type-animation";
 import LiveBadge from "./LiveBadge";
-import { DocumentIcon, GitHubIcon, LinkedInIcon, TennisBallIcon } from "./icons";
 import useReducedMotion from "../hooks/useReducedMotion";
 import { getScrollProps } from "../constants/scroll";
 
@@ -90,10 +92,10 @@ const Home = ({ onOpenTennis }) => {
               target="_blank"
               rel="noreferrer"
             >
-              <LinkedInIcon className="text-broadcast-slate" size={28} />
+              <IoLogoLinkedin className="text-broadcast-slate" size={28} />
             </a>
             <a href="https://github.com/smmathen" aria-label="GitHub" target="_blank" rel="noreferrer">
-              <GitHubIcon className="text-broadcast-ink" size={28} />
+              <FaGithub className="text-broadcast-ink" size={28} />
             </a>
             <a
               href="https://drive.google.com/file/d/1dp41kQIvg0yMUOGomF22Wo_00YnLs9iu/view?usp=sharing"
@@ -101,7 +103,7 @@ const Home = ({ onOpenTennis }) => {
               target="_blank"
               rel="noreferrer noopener"
             >
-              <DocumentIcon className="text-broadcast-ink" size={28} />
+              <HiOutlineDocumentText className="text-broadcast-ink" size={28} />
             </a>
           </div>
 
@@ -123,7 +125,7 @@ const Home = ({ onOpenTennis }) => {
         title="Tennis Pong"
         className="absolute bottom-5 right-5 w-9 h-9 border border-broadcast-ink/20 flex items-center justify-center opacity-50 hover:opacity-100 hover:border-broadcast-amber transition-all"
       >
-        <TennisBallIcon className="text-broadcast-amber" size={16} />
+        <BiTennisBall className="text-broadcast-amber" size={16} />
       </button>
     </div>
   );

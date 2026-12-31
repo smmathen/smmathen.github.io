@@ -1,18 +1,19 @@
 import React from "react";
-import { ChartTimelineIcon, PlayCircleIcon, StarShootingIcon } from "./icons";
+import { GiFallingStar } from "react-icons/gi";
+import { MdPlayCircleOutline, MdTimeline } from "react-icons/md";
 
 const tagStyles = {
   FEATURED: {
     border: "border-l-broadcast-amber",
-    Icon: StarShootingIcon,
+    Icon: GiFallingStar,
   },
   ANALYSIS: {
     border: "border-l-broadcast-crimson",
-    Icon: ChartTimelineIcon,
+    Icon: MdTimeline,
   },
   VIDEO: {
     border: "border-l-broadcast-slate",
-    Icon: PlayCircleIcon,
+    Icon: MdPlayCircleOutline,
   },
 };
 
