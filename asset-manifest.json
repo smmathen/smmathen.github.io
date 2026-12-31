@@ -1,20 +1,21 @@
 {
   "files": {
-    "main.css": "/static/css/main.b7220d59.css",
-    "main.js": "/static/js/main.8d6ed595.js",
-    "static/media/cpp.png": "/static/media/cpp.e3840907d97777f7601f.png",
-    "static/media/java.png": "/static/media/java.fdabd4e11f1235e4e8e0.png",
-    "static/media/aws.png": "/static/media/aws.9ce7bb2d3308633fa653.png",
-    "static/media/react.webp": "/static/media/react.fc0396332c9ab25d028a.webp",
-    "static/media/GeistSerif-Regular.woff2": "/static/media/GeistSerif-Regular.d7c0391a290ad21dedcb.woff2",
+    "main.css": "/static/css/main.98d6b414.css",
+    "main.js": "/static/js/main.995dcc29.js",
     "static/media/aerocheck.jpg": "/static/media/aerocheck.696920cfa9899323761f.jpg",
     "static/media/logo.png": "/static/media/logo.51375b59b87ecd18c3d8.png",
+    "static/media/react.png": "/static/media/react.3e3782e652349c3e79f3.png",
+    "static/media/python.png": "/static/media/python.475c5ac4b8ffc147b24c.png",
+    "static/media/dotnet.jpg": "/static/media/dotnet.0ea7e283d8efbe54635e.jpg",
+    "static/media/cpp.png": "/static/media/cpp.8968f225dc4d20af475e.png",
+    "static/media/aws.png": "/static/media/aws.dd73d793b5984d776252.png",
+    "static/media/java.png": "/static/media/java.703f8973b632e4d9c451.png",
     "index.html": "/index.html",
-    "main.b7220d59.css.map": "/static/css/main.b7220d59.css.map",
-    "main.8d6ed595.js.map": "/static/js/main.8d6ed595.js.map"
+    "main.98d6b414.css.map": "/static/css/main.98d6b414.css.map",
+    "main.995dcc29.js.map": "/static/js/main.995dcc29.js.map"
   },
   "entrypoints": [
-    "static/css/main.b7220d59.css",
-    "static/js/main.8d6ed595.js"
+    "static/css/main.98d6b414.css",
+    "static/js/main.995dcc29.js"
   ]
 }
