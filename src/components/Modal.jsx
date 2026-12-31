@@ -68,11 +68,11 @@ export default function Modal({ isOpen, titleId, onClose, children }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50">
+    <div className="fixed inset-0 z-[70]">
       <button
         type="button"
         aria-label="Close modal"
-        className="absolute inset-0 w-full h-full bg-black/80 cursor-default"
+        className="absolute inset-0 w-full h-full bg-broadcast-ink/60 cursor-default"
         onClick={onClose}
       />
       <div className="relative z-10 w-full h-full flex items-center justify-center p-4">
@@ -82,7 +82,7 @@ export default function Modal({ isOpen, titleId, onClose, children }) {
           aria-modal="true"
           aria-labelledby={titleId}
           tabIndex={-1}
-          className="w-full max-w-3xl bg-broadcast-bg text-broadcast-slate border border-broadcast-white/20 outline-none"
+          className="w-full max-w-3xl bg-broadcast-bg text-broadcast-slate border border-broadcast-ink/20 outline-none"
         >
           {children}
         </div>

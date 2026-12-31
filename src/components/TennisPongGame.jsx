@@ -326,7 +326,7 @@ export default function TennisPongGame({ mode, isOpen }) {
         height={size.h}
         className="block w-full h-auto"
       />
-      <div className="px-3 py-2 text-xs text-broadcast-slate flex flex-wrap gap-x-4 gap-y-1 border-t border-broadcast-white/20">
+      <div className="px-3 py-2 text-xs text-broadcast-slate flex flex-wrap gap-x-4 gap-y-1 border-t border-broadcast-ink/20">
         <span>
           <span className="text-broadcast-body">Single:</span> you (left) vs AI (right)
         </span>

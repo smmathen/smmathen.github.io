@@ -2,6 +2,7 @@ import React from "react";
 import AeroCheck from "../assets/aerocheck.jpg";
 import WorkCard from "./WorkCard";
 import ProjectCard from "./ProjectCard";
+import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
 import StandingsTable from "./StandingsTable";
 import { careerStandings, projects } from "../data/broadcastData";
@@ -23,16 +24,20 @@ const Work = () => {
   return (
     <div name="work" className="w-full text-broadcast-slate py-16 md:py-20">
       <div className="max-w-[1000px] mx-auto px-6 md:px-8">
-        <SectionHeader
-          title="Career Standings"
-          tag="LEAGUE"
-          subtitle="Experience table — ranked by most recent season."
-        />
+        <Reveal>
+          <SectionHeader
+            title="Career Standings"
+            tag="LEAGUE"
+            subtitle="Experience table — ranked by most recent season."
+          />
+        </Reveal>
 
-        <StandingsTable rows={careerStandings} />
+        <Reveal>
+          <StandingsTable rows={careerStandings} />
+        </Reveal>
 
         {featured && (
-          <div className="mt-8">
+          <Reveal className="mt-8">
             <WorkCard
               featured
               backgroundImage={AeroCheck}
@@ -40,22 +45,22 @@ const Work = () => {
               description={featured.description}
               links={featured.links}
             />
-          </div>
+          </Reveal>
         )}
 
-        <div className="mt-8">
+        <Reveal className="mt-8">
           <p className="swiss-label mb-3">Latest Builds</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {recent.map((project) => (
               <ProjectCard key={project.title} {...project} />
             ))}
           </div>
-        </div>
+        </Reveal>
 
-        <div className="mt-8">
+        <Reveal className="mt-8">
           <p className="swiss-label mb-3">Earlier Projects</p>
           <StandingsTable rows={archiveRows} />
-        </div>
+        </Reveal>
       </div>
     </div>
   );

@@ -7,7 +7,7 @@ const Sneak = () => {
   return (
     <div className="fixed inset-0 z-[100] flex justify-center items-center bg-broadcast-bg text-broadcast-crimson">
       <div className="max-w-[80%] mx-auto text-center">
-        <h1 className="font-headline text-4xl font-bold uppercase tracking-tight text-broadcast-white mb-4">
+        <h1 className="font-headline text-4xl font-bold uppercase tracking-tight text-broadcast-ink mb-4">
           500 - Internal Server Error
         </h1>
         <p className="text-broadcast-slate text-lg">

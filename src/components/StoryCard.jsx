@@ -27,13 +27,13 @@ const StoryCard = ({ tag, title, excerpt, featured = false }) => {
       <div className="flex items-start justify-between gap-3 mb-3">
         {tag && <span className="swiss-tag">{tag}</span>}
         <Icon
-          color="#9A9188"
+          color="#51433A"
           size={featured ? 22 : 18}
           className="flex-shrink-0"
         />
       </div>
       <h3
-        className={`font-bold uppercase tracking-tight text-broadcast-white mb-2 leading-tight ${
+        className={`font-bold uppercase tracking-tight text-broadcast-ink mb-2 leading-tight ${
           featured ? "text-xl md:text-2xl" : "text-lg"
         }`}
       >

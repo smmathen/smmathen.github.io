@@ -13,7 +13,7 @@ const TickerItem = ({ item }) => {
         className={`tabular-nums font-bold ${
           awayWon && indianaTeams.has(item.away)
             ? "text-broadcast-crimson"
-            : "text-broadcast-white"
+            : "text-broadcast-ink"
         }`}
       >
         {item.away} {item.awayScore}
@@ -23,7 +23,7 @@ const TickerItem = ({ item }) => {
         className={`tabular-nums font-bold ${
           homeWon && indianaTeams.has(item.home)
             ? "text-broadcast-crimson"
-            : "text-broadcast-white"
+            : "text-broadcast-ink"
         }`}
       >
         {item.homeScore} {item.home}
@@ -37,8 +37,8 @@ const LiveTicker = () => {
   const items = [...tickerItems, ...tickerItems];
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[60] h-9 bg-broadcast-bg border-b border-broadcast-white/20 overflow-hidden flex items-center">
-      <div className="flex-shrink-0 px-4 h-full flex items-center border-r border-broadcast-white/20">
+    <div className="fixed top-0 left-0 right-0 z-[60] h-9 bg-broadcast-bg border-b border-broadcast-ink/20 overflow-hidden flex items-center">
+      <div className="flex-shrink-0 px-4 h-full flex items-center border-r border-broadcast-ink/20">
         <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-broadcast-crimson">
           Scores
         </span>
