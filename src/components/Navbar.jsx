@@ -3,6 +3,7 @@ import { FaBars, FaTimes, FaGithub, FaLinkedin, FaGoodreadsG } from "react-icons
 import { BsFillPersonLinesFill } from "react-icons/bs";
 import Logo from "../assets/logo.png";
 import { Link } from "react-scroll";
+import ThemeToggle from "./ThemeToggle";
 import useReducedMotion from "../hooks/useReducedMotion";
 import { getScrollProps } from "../constants/scroll";
 
@@ -29,7 +30,7 @@ const Navbar = () => {
       <div>
         <Link to="home" {...scrollProps}>
           <img
-            className="brightness-0 cursor-pointer opacity-70 hover:opacity-100 transition-opacity"
+            className="logo cursor-pointer opacity-70 hover:opacity-100 transition-opacity"
             src={Logo}
             alt="Logo"
             width={130}
@@ -38,7 +39,7 @@ const Navbar = () => {
         </Link>
       </div>
 
-      <ul className="hidden md:flex items-center">
+      <ul className="hidden md:flex items-center ml-auto">
         <li>
           <Link to="home" {...scrollProps} className={navLinkClass}>
             Home
@@ -61,8 +62,9 @@ const Navbar = () => {
         </li>
       </ul>
 
-      <div className="md:hidden flex items-center gap-3 z-50">
-        <button type="button" onClick={handleClick} aria-label="Toggle menu">
+      <div className="flex items-center gap-3 z-50">
+        <ThemeToggle />
+        <button type="button" className="md:hidden" onClick={handleClick} aria-label="Toggle menu">
           {!nav ? <FaBars /> : <FaTimes />}
         </button>
       </div>

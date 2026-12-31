@@ -90,10 +90,10 @@ const Home = ({ onOpenTennis }) => {
               target="_blank"
               rel="noreferrer"
             >
-              <LinkedInIcon color="#51433A" size={28} />
+              <LinkedInIcon className="text-broadcast-slate" size={28} />
             </a>
             <a href="https://github.com/smmathen" aria-label="GitHub" target="_blank" rel="noreferrer">
-              <GitHubIcon color="#30251D" size={28} />
+              <GitHubIcon className="text-broadcast-ink" size={28} />
             </a>
             <a
               href="https://drive.google.com/file/d/1dp41kQIvg0yMUOGomF22Wo_00YnLs9iu/view?usp=sharing"
@@ -101,7 +101,7 @@ const Home = ({ onOpenTennis }) => {
               target="_blank"
               rel="noreferrer noopener"
             >
-              <DocumentIcon color="#30251D" size={28} />
+              <DocumentIcon className="text-broadcast-ink" size={28} />
             </a>
           </div>
 
@@ -123,7 +123,7 @@ const Home = ({ onOpenTennis }) => {
         title="Tennis Pong"
         className="absolute bottom-5 right-5 w-9 h-9 border border-broadcast-ink/20 flex items-center justify-center opacity-50 hover:opacity-100 hover:border-broadcast-amber transition-all"
       >
-        <TennisBallIcon color="#65471F" size={16} />
+        <TennisBallIcon className="text-broadcast-amber" size={16} />
       </button>
     </div>
   );
